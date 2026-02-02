@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Lobb 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        font-family: 'Poppins', sans-serif;
+        background-image: url("https://images.rawpixel.com/image_social_landscape/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA5L3Jhd3BpeGVsX29mZmljZV8zNF9mbHVmZnlfY2h1YmJ5X3Bhc3RlbF9jYXRzX2thd2FpaV9hZXN0aGV0aWNfM182YTJkZjRmNS03NTZiLTQyODgtOWQ4Mi1lZmRlMmE1MTA2OWRfMS5qcGc.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .page {
+        display: none;
+        background: rgba(255, 255, 255, 0.85);
+        padding: 30px;
+        border-radius: 25px;
+        text-align: center;
+        max-width: 380px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        animation: fadeIn 0.6s ease;
+        position: relative;
+    }
+
+    .page.active {
+        display: block;
+    }
+
+    h1 {
+        color: #ff4d6d;
+    }
+
+    p {
+        color: #333;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    button {
+        padding: 12px 20px;
+        margin: 10px;
+        border: none;
+        border-radius: 30px;
+        background: linear-gradient(135deg, #ff758f, #ffb3c6);
+        color: white;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        background: linear-gradient(135deg, #ff4d6d, #ff8fab);
+    }
+
+    #noBtn {
+        position: absolute;
+    }
+
+    .emoji {
+        position: absolute;
+        font-size: 30px;
+        animation: floatUp 2s ease-out forwards;
+        pointer-events: none;
+    }
+
+    .doodle {
+        position: absolute;
+        font-size: 26px;
+        animation: floatUp 12s linear infinite;
+        opacity: 0.8;
+        pointer-events: none;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-150px); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h1>Hey Lobb 💖</h1>
+    <p>
+        I have a very serious question for you 😌<br>
+        Be honest…
+    </p>
+    <button onclick="goToPage(2)">Okay 😳</button>
+</div>
+
+<!-- PAGE 2 (YES / NO FUN) -->
+<div class="page" id="page2">
+    <h1>Question 💌</h1>
+    <p>Do you like me? 🥺👉👈</p>
+
+    <button onclick="goToPage(3)">YES 💖</button>
+    <button id="noBtn" onmouseover="moveNo()" onclick="cry()">NO 😒</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <h1>I KNEW IT 😏💘</h1>
+    <p>
+        Okay now listen carefully…<br>
+        There are more things you need to see 👀✨
+    </p>
+    <button onclick="goToPage(4)">Show me 😌</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+    <h1>Cute Things About You 🌸</h1>
+    <p>
+        <br>You are my cuttro lobbda. </br>
+        <br>I always wonder how beautiful and talented someone can be. </br>
+        <br>I always love you my lobbda.</br>
+        <br>And can't wait to put you against the wall.💖</br>
+    </p>
+    <button onclick="goToPage(5)">One last thing 🥺</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+    <h1>My Promise ✨</h1>
+    <p>
+        I’ll choose you every day.<br>
+        Even on days you don’t choose yourself 🤍
+    </p>
+    <button onclick="goToPage(1)">Read again 💫</button>
+</div>
+
+<script>
+function goToPage(num) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page' + num).classList.add('active');
+
+    // reset NO button position
+    if (num === 2) {
+        const no = document.getElementById("noBtn");
+        no.style.top = "140px";
+        no.style.left = "180px";
+    }
+}
+
+// move NO button
+function moveNo() {
+    const no = document.getElementById("noBtn");
+    no.style.top = Math.random() * 200 + "px";
+    no.style.left = Math.random() * 200 + "px";
+}
+
+// cry emoji explosion
+function cry() {
+    for (let i = 0; i < 8; i++) {
+        const e = document.createElement("div");
+        e.className = "emoji";
+        e.innerHTML = "😭";
+        e.style.left = Math.random() * window.innerWidth + "px";
+        e.style.top = Math.random() * window.innerHeight + "px";
+        document.body.appendChild(e);
+        setTimeout(() => e.remove(), 2000);
+    }
+}
+
+// floating doodles
+const doodles = ["💖","🌸","✨","🎀","💕","🐻"];
+setInterval(() => {
+    const d = document.createElement("div");
+    d.className = "doodle";
+    d.innerHTML = doodles[Math.floor(Math.random() * doodles.length)];
+    d.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 12000);
+}, 900);
+</script>
+
+</body>
+</html>
